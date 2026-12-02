@@ -1,0 +1,31 @@
+===================================================
+  📸 AQUÍ VAN LAS FOTOS DE TUS PRODUCTOS
+===================================================
+
+Coloca las fotos de tus brownies en esta carpeta
+con EXACTAMENTE estos nombres de archivo:
+
+  brownie-clasico.jpg
+  brownie-chocolate.jpg
+  brownie-nuez.jpg
+  brownie-oreo.jpg
+  brownie-fresa.jpg
+  brownie-tropical.jpg
+  brownie-maracuya.jpg
+  brownie-premium.jpg
+
+📌 RECOMENDACIONES:
+  - Formato: JPG o PNG
+  - Tamaño ideal: 600 x 500 píxeles (o más grande)
+  - Fondo neutro (madera, pizarra, tela beige) se ve mejor
+  - Foto bien iluminada, de frente o desde arriba
+
+📌 MIENTRAS NO TENGAS LAS FOTOS:
+  El sitio mostrará imágenes de Unsplash automáticamente
+  como respaldo, así que siempre se verá bien.
+
+📌 CUANDO PONGAS TUS FOTOS:
+  Ya no necesitas hacer nada más — el sitio las carga
+  automáticamente porque los nombres ya están configurados.
+
+===================================================

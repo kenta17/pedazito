@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Contáctanos - Un Pedacito de Chocolate. Escríbenos por WhatsApp, Instagram o correo.">
+  <title>Contacto — Un Pedacito de Chocolate 🍫</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+  <!-- ===================== NAVBAR ===================== -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-container">
+      <a href="index.html" class="nav-logo">
+        <img src="img/logo.png" alt="Un Pedacito de Chocolate" class="logo-img"
+             onerror="this.style.display='none'; this.nextElementSibling.style.display='inline'">
+        <span class="logo-text-fallback" style="display:none; font-family:'Pacifico',cursive; color:var(--caramelo); font-size:1.2rem;">🍫 Un Pedacito</span>
+      </a>
+      <button class="hamburger" id="hamburger" aria-label="Abrir menú">
+        <span></span><span></span><span></span>
+      </button>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="index.html" data-page="index">🏠 Inicio</a></li>
+        <li><a href="productos.html" data-page="productos">🍫 Productos</a></li>
+        <li><a href="nosotros.html" data-page="nosotros">💛 Nosotros</a></li>
+        <li><a href="contacto.html" data-page="contacto">📬 Contacto</a></li>
+        <li>
+          <a href="carrito.html" class="cart-link" data-page="carrito">
+            🛒 Carrito <span class="cart-badge" id="cartBadge">0</span>
+          </a>
+        </li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- ===================== PAGE HERO ===================== -->
+  <section class="page-hero" aria-label="Encabezado de contacto">
+    <h1>Contáctanos 📬</h1>
+    <p>Estamos aquí para ti. ¡Escríbenos!</p>
+  </section>
+
+  <!-- ===================== FORMULARIO + INFO ===================== -->
+  <section class="section section-crema" aria-label="Formulario de contacto e información">
+    <div class="contacto-layout">
+
+      <!-- COLUMNA IZQUIERDA: Formulario -->
+      <div class="animate-on-scroll">
+        <h2 style="font-family:var(--font-titulo); color:var(--chocolate-oscuro); font-size:1.8rem; margin-bottom:24px;">
+          Envíanos un mensaje
+        </h2>
+
+        <form id="contactoForm" novalidate aria-label="Formulario de contacto">
+
+          <div class="form-group">
+            <label for="nombre">Nombre completo *</label>
+            <input
+              type="text"
+              id="nombre"
+              name="nombre"
+              placeholder="Tu nombre aquí"
+              required
+              autocomplete="name"
+              aria-required="true"
+            >
+            <span class="campo-error" id="errorNombre" role="alert" style="color:#dc2626; font-size:0.85rem; display:none;"></span>
+          </div>
+
+          <div class="form-group">
+            <label for="email">Correo electrónico *</label>
+            <input
+              type="email"
+              id="email"
+              name="email"
+              placeholder="tucorreo@ejemplo.com"
+              required
+              autocomplete="email"
+              aria-required="true"
+            >
+            <span class="campo-error" id="errorEmail" role="alert" style="color:#dc2626; font-size:0.85rem; display:none;"></span>
+          </div>
+
+          <div class="form-group">
+            <label for="telefono">Teléfono (opcional)</label>
+            <input
+              type="tel"
+              id="telefono"
+              name="telefono"
+              placeholder="+XX XXXX-XXXX"
+              autocomplete="tel"
+            >
+          </div>
+
+          <div class="form-group">
+            <label for="mensaje">Mensaje *</label>
+            <textarea
+              id="mensaje"
+              name="mensaje"
+              placeholder="¿En qué podemos ayudarte?"
+              required
+              aria-required="true"
+            ></textarea>
+            <span class="campo-error" id="errorMensaje" role="alert" style="color:#dc2626; font-size:0.85rem; display:none;"></span>
+          </div>
+
+          <button type="submit" class="btn-enviar" aria-label="Enviar mensaje">
+            Enviar mensaje ✉️
+          </button>
+
+          <!-- Mensaje de éxito -->
+          <div class="form-exito" id="formExito" role="status" aria-live="polite">
+            <span style="font-size:2rem; display:block; margin-bottom:8px;">🎉</span>
+            ¡Mensaje enviado con éxito! Te responderemos pronto. 🍫
+          </div>
+
+        </form>
+      </div>
+
+      <!-- COLUMNA DERECHA: Info de contacto -->
+      <div class="contacto-info animate-on-scroll">
+
+        <h2 style="font-family:var(--font-titulo); color:var(--chocolate-oscuro); font-size:1.8rem; margin-bottom:24px;">
+          Encuéntranos
+        </h2>
+
+        <!-- WhatsApp -->
+        <div class="info-item">
+          <div class="info-icono" aria-hidden="true">💬</div>
+          <div>
+            <h4>WhatsApp</h4>
+            <a href="https://wa.me/59169585342" target="_blank" rel="noopener noreferrer">
+              📱 69585342
+            </a><br>
+            <a href="https://wa.me/59163595211" target="_blank" rel="noopener noreferrer">
+              📱 63595211
+            </a>
+          </div>
+        </div>
+
+        <!-- Instagram -->
+        <div class="info-item">
+          <div class="info-icono" aria-hidden="true">📸</div>
+          <div>
+            <h4>Instagram</h4>
+            <a href="https://instagram.com/mart_xtx" target="_blank" rel="noopener noreferrer">
+              @mart_xtx
+            </a>
+          </div>
+        </div>
+
+        <!-- Email -->
+        <div class="info-item">
+          <div class="info-icono" aria-hidden="true">✉️</div>
+          <div>
+            <h4>Correo electrónico</h4>
+            <a href="mailto:eugeniapzrr@gmail.com">
+              eugeniapzrr@gmail.com
+            </a>
+          </div>
+        </div>
+
+        <!-- Horarios -->
+        <div class="horarios-card">
+          <h4>⏰ Horarios de atención</h4>
+          <!-- ⚠️ REEMPLAZA CON TUS HORARIOS REALES -->
+          <p>Lunes a Viernes: 9:00 AM – 7:00 PM <!-- ⚠️ REEMPLAZA CON TUS HORARIOS --></p>
+          <p>Sábados y Domingos: 10:00 AM – 5:00 PM</p>
+          <p style="color:var(--caramelo); font-weight:700; font-size:0.85rem; margin-top:8px;">📍 <!-- ⚠️ Agrega tu dirección aquí --></p>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ===================== MAPA PLACEHOLDER ===================== -->
+  <section class="section section-beige" style="padding-top:20px;" aria-label="Ubicación">
+    <div class="container" style="max-width:900px;">
+      <h2 class="section-titulo animate-on-scroll" style="margin-bottom:30px;">Nuestra ubicación</h2>
+      <div class="mapa-placeholder animate-on-scroll" role="img" aria-label="Mapa de ubicación (placeholder)">
+        <!-- SVG: pin de ubicación -->
+        <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="var(--crema)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/>
+        </svg>
+        <p style="font-size:1rem; font-weight:700;">Nuestra ubicación</p>
+        <!-- ⚠️ Agrega tu dirección aquí -->
+        <p style="font-size:0.85rem; opacity:0.8;">⚠️ Agrega tu dirección aquí</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== FOOTER ===================== -->
+  <footer class="footer" role="contentinfo">
+    <div class="footer-logo">
+      <img src="img/logo.png" alt="Un Pedacito de Chocolate"
+           style="max-height:70px; margin:0 auto 8px;"
+           onerror="this.style.display='none'; this.nextElementSibling.style.display='block'">
+      <span style="display:none; font-family:'Pacifico',cursive; color:var(--caramelo); font-size:1.5rem;">🍫 Un Pedacito de Chocolate</span>
+      <p style="color:var(--beige); font-size:0.9rem; margin-top:4px;">Brownies que endulzan tus momentos</p>
+    </div>
+
+    <nav class="footer-redes" aria-label="Redes sociales">
+      <a href="https://instagram.com/mart_xtx" class="red-social" aria-label="Instagram" title="Instagram">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/>
+        </svg>
+      </a>
+      <a href="#" class="red-social" aria-label="Facebook" title="Facebook">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/>
+        </svg>
+      </a>
+      <!-- ⚠️ REEMPLAZA XXXXXXXXXX CON TU NÚMERO DE WHATSAPP -->
+      <a href="https://wa.me/59169585342" class="red-social" aria-label="WhatsApp" title="WhatsApp">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/>
+          <path d="M12 0C5.373 0 0 5.373 0 12c0 2.114.549 4.096 1.508 5.819L0 24l6.388-1.469A11.944 11.944 0 0 0 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818a9.81 9.81 0 0 1-5.002-1.368l-.36-.214-3.721.856.875-3.617-.236-.372A9.817 9.817 0 0 1 2.182 12C2.182 6.58 6.58 2.182 12 2.182S21.818 6.58 21.818 12 17.42 21.818 12 21.818z"/>
+        </svg>
+      </a>
+    </nav>
+
+    <p class="footer-copy">© 2024 Un Pedacito de Chocolate. Hecho con ♥</p>
+  </footer>
+
+  <!-- Scripts: carrito.js primero, luego main.js -->
+  <script src="js/carrito.js"></script>
+  <script src="js/main.js"></script>
+
+  <!-- Validación del formulario de contacto -->
+  <script>
+    document.getElementById('contactoForm').addEventListener('submit', function (e) {
+      e.preventDefault();
+
+      let valido = true;
+
+      // Limpiar errores previos
+      document.querySelectorAll('.campo-error').forEach(el => {
+        el.style.display = 'none';
+        el.textContent = '';
+      });
+
+      // Validar nombre
+      const nombre = document.getElementById('nombre').value.trim();
+      if (!nombre) {
+        mostrarError('errorNombre', 'Por favor ingresa tu nombre completo.');
+        valido = false;
+      }
+
+      // Validar email
+      const email = document.getElementById('email').value.trim();
+      const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      if (!email) {
+        mostrarError('errorEmail', 'Por favor ingresa tu correo electrónico.');
+        valido = false;
+      } else if (!emailRegex.test(email)) {
+        mostrarError('errorEmail', 'Por favor ingresa un correo válido (ejemplo@correo.com).');
+        valido = false;
+      }
+
+      // Validar mensaje
+      const mensaje = document.getElementById('mensaje').value.trim();
+      if (!mensaje) {
+        mostrarError('errorMensaje', 'Por favor escribe tu mensaje.');
+        valido = false;
+      } else if (mensaje.length < 10) {
+        mostrarError('errorMensaje', 'El mensaje debe tener al menos 10 caracteres.');
+        valido = false;
+      }
+
+      if (valido) {
+        // Mostrar mensaje de éxito
+        document.getElementById('formExito').style.display = 'block';
+        // Limpiar formulario
+        document.getElementById('contactoForm').reset();
+        // Scroll suave al mensaje de éxito
+        document.getElementById('formExito').scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }
+    });
+
+    function mostrarError(idElemento, texto) {
+      const el = document.getElementById(idElemento);
+      el.textContent = texto;
+      el.style.display = 'block';
+    }
+  </script>
+
+</body>
+</html>

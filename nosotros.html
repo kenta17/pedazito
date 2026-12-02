@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Conoce la historia, misión y valores de Un Pedacito de Chocolate.">
+  <title>Nosotros — Un Pedacito de Chocolate 🍫</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+  <!-- ===================== NAVBAR ===================== -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-container">
+      <a href="index.html" class="nav-logo">
+        <img src="img/logo.png" alt="Un Pedacito de Chocolate" class="logo-img"
+             onerror="this.style.display='none'; this.nextElementSibling.style.display='inline'">
+        <span class="logo-text-fallback" style="display:none; font-family:'Pacifico',cursive; color:var(--caramelo); font-size:1.2rem;">🍫 Un Pedacito</span>
+      </a>
+      <button class="hamburger" id="hamburger" aria-label="Abrir menú">
+        <span></span><span></span><span></span>
+      </button>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="index.html" data-page="index">🏠 Inicio</a></li>
+        <li><a href="productos.html" data-page="productos">🍫 Productos</a></li>
+        <li><a href="nosotros.html" data-page="nosotros">💛 Nosotros</a></li>
+        <li><a href="contacto.html" data-page="contacto">📬 Contacto</a></li>
+        <li>
+          <a href="carrito.html" class="cart-link" data-page="carrito">
+            🛒 Carrito <span class="cart-badge" id="cartBadge">0</span>
+          </a>
+        </li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- ===================== PAGE HERO ===================== -->
+  <section class="page-hero" aria-label="Encabezado Nosotros">
+    <h1>Nuestra Historia 💛</h1>
+    <p>Pasión, receta legendaria y amor por los brownies</p>
+  </section>
+
+  <!-- ===================== HISTORIA ===================== -->
+  <section class="section section-crema" aria-label="Historia del emprendimiento">
+    <div class="container" style="max-width:800px; text-align:center;">
+      <h2 class="section-titulo animate-on-scroll">¿Quiénes somos?</h2>
+      <p class="animate-on-scroll" style="font-size:1.1rem; color:var(--chocolate-claro); line-height:1.9; margin-top:20px;">
+        Nacimos con una pasión: llevar la receta secreta de uno de los chefs más reconocidos del mundo a cada mesa. 
+        Cada brownie que preparamos lleva el alma de esa receta y el amor de nuestras manos. 
+        Creemos que los pequeños momentos dulces son los que más importan, y queremos ser parte de los tuyos.
+      </p>
+      <br>
+      <p class="animate-on-scroll" style="font-size:1.05rem; color:var(--chocolate-claro); line-height:1.9;">
+        Pero no nos quedamos solo en el sabor. En nuestra sucursal encontrarás un ambiente mágico: 
+        un rincón acogedor donde adorables gatitos te acompañan mientras disfrutas tu brownie. 
+        Puedes acariciarlos, darles de comer y desconectarte del mundo por un momento.
+      </p>
+    </div>
+  </section>
+
+  <!-- ===================== MISIÓN VISIÓN VALORES ===================== -->
+  <section class="section section-beige" aria-label="Misión, visión y valores">
+    <h2 class="section-titulo animate-on-scroll">Lo que nos mueve</h2>
+    <p class="section-subtitulo animate-on-scroll">Nuestros pilares fundamentales</p>
+    <div class="mvv-grid container">
+
+      <div class="mvv-card animate-on-scroll">
+        <h3>🎯 Misión</h3>
+        <p>Endulzar cada momento especial con brownies de calidad excepcional, elaborados con ingredientes premium y la mejor receta del mundo. Queremos que cada bocado sea una experiencia que recuerdes.</p>
+      </div>
+
+      <div class="mvv-card animate-on-scroll">
+        <h3>🌟 Visión</h3>
+        <p>Ser el emprendimiento de brownies más querido de la ciudad, donde cada cliente se sienta como en casa: cómodo, feliz y con ganas de volver. Un espacio donde el chocolate y la calidez humana se fusionan.</p>
+      </div>
+
+      <div class="mvv-card animate-on-scroll">
+        <h3>💛 Valores</h3>
+        <ul>
+          <li>Calidad Premium en cada ingrediente</li>
+          <li>Amor por lo que hacemos</li>
+          <li>Honestidad y transparencia</li>
+          <li>Comunidad y calidez humana</li>
+          <li>Creatividad sin límites</li>
+        </ul>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ===================== TIMELINE ===================== -->
+  <section class="section section-crema" aria-label="Línea del tiempo">
+    <h2 class="section-titulo animate-on-scroll">Nuestro camino</h2>
+    <p class="section-subtitulo animate-on-scroll">Cada etapa con más sabor que la anterior</p>
+
+    <div class="timeline" role="list">
+
+      <div class="timeline-item animate-on-scroll" role="listitem">
+        <div class="timeline-dot" aria-hidden="true"></div>
+        <div class="timeline-content">
+          <h4>🌱 El comienzo</h4>
+          <p>Descubrimos la receta legendaria y supimos que teníamos algo especial entre manos. El primer brownie cambió todo.</p>
+        </div>
+      </div>
+
+      <div class="timeline-item animate-on-scroll" role="listitem">
+        <div class="timeline-dot" aria-hidden="true"></div>
+        <div class="timeline-content">
+          <h4>😊 Primeros clientes</h4>
+          <p>Las primeras sonrisas al probar nuestros brownies nos dieron la fuerza para seguir. Cada reseña positiva fue combustible.</p>
+        </div>
+      </div>
+
+      <div class="timeline-item animate-on-scroll" role="listitem">
+        <div class="timeline-dot" aria-hidden="true"></div>
+        <div class="timeline-content">
+          <h4>🚀 Crecemos</h4>
+          <p>Más sabores, más amor, más gatitos. Abrimos nuestro espacio único donde el chocolate y la ternura conviven.</p>
+        </div>
+      </div>
+
+      <div class="timeline-item animate-on-scroll" role="listitem">
+        <div class="timeline-dot" aria-hidden="true"></div>
+        <div class="timeline-content">
+          <h4>🍫 Hoy</h4>
+          <p>Tu brownie favorito te espera. Seguimos creciendo con la misma receta, el mismo amor y muchas más sorpresas.</p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ===================== SECCIÓN CHEF ===================== -->
+  <section class="section section-beige" aria-label="El chef detrás de la receta">
+    <div class="chef-section animate-on-scroll" style="text-align:center;">
+      <div style="font-size:4rem; margin-bottom:20px;" aria-hidden="true">👨‍🍳</div>
+      <h2>La receta legendaria</h2>
+      <p>
+        Detrás de cada brownie hay una receta que vale su peso en oro. 
+        Un chef de renombre mundial nos compartió su fórmula secreta para crear el brownie más perfecto que hayas probado: 
+        el equilibrio exacto entre la intensidad del chocolate, la textura fudgy y la dulzura que llega justo donde debe. 
+        Esa receta es nuestro mayor tesoro, y la ponemos en cada uno de nuestros productos.
+      </p>
+    </div>
+  </section>
+
+  <!-- ===================== CTA ===================== -->
+  <section class="section section-crema" style="text-align:center;" aria-label="Llamada a la acción">
+    <h2 class="section-titulo animate-on-scroll">¿Lista para probarlos? 🍫</h2>
+    <p class="section-subtitulo animate-on-scroll">Ven a visitarnos o haz tu pedido desde casa</p>
+    <div class="animate-on-scroll" style="display:flex; gap:16px; justify-content:center; flex-wrap:wrap;">
+      <a href="productos.html" class="btn-cta" style="display:inline-block;">Ver productos →</a>
+      <a href="contacto.html" class="btn-ver-productos" style="display:inline-block;">Contáctanos</a>
+    </div>
+  </section>
+
+  <!-- ===================== FOOTER ===================== -->
+  <footer class="footer" role="contentinfo">
+    <div class="footer-logo">
+      <img src="img/logo.png" alt="Un Pedacito de Chocolate"
+           style="max-height:70px; margin:0 auto 8px;"
+           onerror="this.style.display='none'; this.nextElementSibling.style.display='block'">
+      <span style="display:none; font-family:'Pacifico',cursive; color:var(--caramelo); font-size:1.5rem;">🍫 Un Pedacito de Chocolate</span>
+      <p style="color:var(--beige); font-size:0.9rem; margin-top:4px;">Brownies que endulzan tus momentos</p>
+    </div>
+
+    <nav class="footer-redes" aria-label="Redes sociales">
+      <a href="https://instagram.com/mart_xtx" class="red-social" aria-label="Instagram" title="Instagram">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/>
+        </svg>
+      </a>
+      <a href="#" class="red-social" aria-label="Facebook" title="Facebook">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/>
+        </svg>
+      </a>
+      <a href="https://wa.me/59169585342" class="red-social" aria-label="WhatsApp" title="WhatsApp">
+        <!-- ⚠️ REEMPLAZA XXXXXXXXXX CON TU NÚMERO DE WHATSAPP -->
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/>
+          <path d="M12 0C5.373 0 0 5.373 0 12c0 2.114.549 4.096 1.508 5.819L0 24l6.388-1.469A11.944 11.944 0 0 0 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818a9.81 9.81 0 0 1-5.002-1.368l-.36-.214-3.721.856.875-3.617-.236-.372A9.817 9.817 0 0 1 2.182 12C2.182 6.58 6.58 2.182 12 2.182S21.818 6.58 21.818 12 17.42 21.818 12 21.818z"/>
+        </svg>
+      </a>
+    </nav>
+
+    <p class="footer-copy">© 2024 Un Pedacito de Chocolate. Hecho con ♥</p>
+  </footer>
+
+  <!-- Scripts: carrito.js primero, luego main.js -->
+  <script src="js/carrito.js"></script>
+  <script src="js/main.js"></script>
+
+</body>
+</html>

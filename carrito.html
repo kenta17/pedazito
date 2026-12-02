@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Carrito de compras - Un Pedacito de Chocolate.">
+  <title>Carrito — Un Pedacito de Chocolate 🍫</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+  <!-- ===================== NAVBAR ===================== -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-container">
+      <a href="index.html" class="nav-logo">
+        <img src="img/logo.png" alt="Un Pedacito de Chocolate" class="logo-img"
+             onerror="this.style.display='none'; this.nextElementSibling.style.display='inline'">
+        <span class="logo-text-fallback" style="display:none; font-family:'Pacifico',cursive; color:var(--caramelo); font-size:1.2rem;">🍫 Un Pedacito</span>
+      </a>
+      <button class="hamburger" id="hamburger" aria-label="Abrir menú">
+        <span></span><span></span><span></span>
+      </button>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="index.html" data-page="index">🏠 Inicio</a></li>
+        <li><a href="productos.html" data-page="productos">🍫 Productos</a></li>
+        <li><a href="nosotros.html" data-page="nosotros">💛 Nosotros</a></li>
+        <li><a href="contacto.html" data-page="contacto">📬 Contacto</a></li>
+        <li>
+          <a href="carrito.html" class="cart-link" data-page="carrito">
+            🛒 Carrito <span class="cart-badge" id="cartBadge">0</span>
+          </a>
+        </li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- ===================== PAGE HERO ===================== -->
+  <section class="page-hero" aria-label="Encabezado del carrito">
+    <h1>Mi Carrito 🛒</h1>
+    <p>Revisa tu pedido antes de confirmar</p>
+  </section>
+
+  <!-- ===================== CARRITO ===================== -->
+  <section class="section section-crema" aria-label="Contenido del carrito">
+    <div class="carrito-layout container">
+
+      <!-- COLUMNA IZQUIERDA: Lista del carrito -->
+      <div>
+        <div class="carrito-lista" aria-label="Productos en el carrito" aria-live="polite">
+          <h2 style="font-family:var(--font-titulo); color:var(--chocolate-oscuro); font-size:1.6rem; margin-bottom:20px; padding-bottom:14px; border-bottom:2px solid var(--beige);">
+            Tus brownies
+          </h2>
+          <!-- Renderizado por carrito.js -->
+          <div id="cartItems">
+            <p style="text-align:center; color:var(--chocolate-claro);">Cargando carrito...</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- COLUMNA DERECHA: Resumen -->
+      <div>
+        <div class="carrito-resumen" aria-label="Resumen del pedido">
+          <h3>Resumen del pedido</h3>
+
+          <!-- Detalle de ítems (renderizado por carrito.js) -->
+          <div id="resumenItems"></div>
+
+          <!-- Subtotal -->
+          <div class="resumen-linea" style="margin-top:10px;">
+            <span>Subtotal</span>
+            <span id="resumenSubtotal">Bs. 0.00</span>
+          </div>
+
+          <!-- Envío -->
+          <div class="resumen-linea">
+            <span>Envío</span>
+            <span style="color:var(--caramelo); font-weight:700;">A calcular</span>
+          </div>
+
+          <!-- Total -->
+          <div class="resumen-total">
+            <span>TOTAL</span>
+            <span id="resumenTotal">Bs. 0.00</span>
+          </div>
+
+          <!-- Botón WhatsApp principal -->
+          <a href="#" id="btnWhatsapp" class="btn-whatsapp" target="_blank" rel="noopener noreferrer"
+             style="display:none;" aria-label="Realizar pedido por WhatsApp 69585342">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/>
+              <path d="M12 0C5.373 0 0 5.373 0 12c0 2.114.549 4.096 1.508 5.819L0 24l6.388-1.469A11.944 11.944 0 0 0 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818a9.81 9.81 0 0 1-5.002-1.368l-.36-.214-3.721.856.875-3.617-.236-.372A9.817 9.817 0 0 1 2.182 12C2.182 6.58 6.58 2.182 12 2.182S21.818 6.58 21.818 12 17.42 21.818 12 21.818z"/>
+            </svg>
+            WhatsApp: 69585342
+          </a>
+
+          <!-- Botón WhatsApp secundario -->
+          <a href="#" id="btnWhatsapp2" class="btn-whatsapp" target="_blank" rel="noopener noreferrer"
+             style="display:none; background:#1aa34a; margin-top:8px;" aria-label="Realizar pedido por WhatsApp 63595211">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/>
+              <path d="M12 0C5.373 0 0 5.373 0 12c0 2.114.549 4.096 1.508 5.819L0 24l6.388-1.469A11.944 11.944 0 0 0 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818a9.81 9.81 0 0 1-5.002-1.368l-.36-.214-3.721.856.875-3.617-.236-.372A9.817 9.817 0 0 1 2.182 12C2.182 6.58 6.58 2.182 12 2.182S21.818 6.58 21.818 12 17.42 21.818 12 21.818z"/>
+            </svg>
+            WhatsApp: 63595211
+          </a>
+
+          <!-- Separador -->
+          <div style="text-align:center; color:var(--chocolate-claro); font-size:0.85rem; margin:10px 0; font-weight:700;">— o paga con QR —</div>
+
+          <!-- Botón pagar con QR -->
+          <button class="btn-qr" id="btnQR" onclick="toggleQR()" aria-label="Ver código QR para pagar">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/>
+              <rect x="3" y="14" width="7" height="7"/>
+              <rect x="4" y="4" width="5" height="5" fill="currentColor" stroke="none"/>
+              <rect x="15" y="4" width="5" height="5" fill="currentColor" stroke="none"/>
+              <rect x="4" y="15" width="5" height="5" fill="currentColor" stroke="none"/>
+              <path d="M14 14h2v2h-2z M18 14h2v2h-2z M16 16h2v2h-2z M14 18h2v2h-2z M18 18h2v2h-2z"/>
+            </svg>
+            💳 Pagar con QR
+          </button>
+
+          <!-- Panel QR (se muestra al hacer clic) -->
+          <div class="qr-panel" id="qrPanel" style="display:none;" aria-live="polite">
+            <p class="qr-titulo">📲 Escanea para pagar</p>
+            <p class="qr-instruccion">Abre tu app de pago, escanea el QR y envía el comprobante por WhatsApp.</p>
+
+            <!-- Contenedor del QR — coloca tu imagen de QR aquí -->
+            <div class="qr-imagen-wrap">
+              <img
+                src="img/qr-pago.png"
+                alt="Código QR para pago"
+                class="qr-imagen"
+                onerror="this.style.display='none'; document.getElementById('qrFallback').style.display='flex'">
+              <!-- Fallback si no hay imagen del QR -->
+              <div id="qrFallback" class="qr-fallback" style="display:none;">
+                <svg width="120" height="120" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <!-- QR simulado decorativo -->
+                  <rect width="120" height="120" rx="12" fill="#FFF5E6"/>
+                  <rect x="10" y="10" width="40" height="40" rx="4" fill="none" stroke="#3B1A08" stroke-width="4"/>
+                  <rect x="18" y="18" width="24" height="24" rx="2" fill="#3B1A08"/>
+                  <rect x="70" y="10" width="40" height="40" rx="4" fill="none" stroke="#3B1A08" stroke-width="4"/>
+                  <rect x="78" y="18" width="24" height="24" rx="2" fill="#3B1A08"/>
+                  <rect x="10" y="70" width="40" height="40" rx="4" fill="none" stroke="#3B1A08" stroke-width="4"/>
+                  <rect x="18" y="78" width="24" height="24" rx="2" fill="#3B1A08"/>
+                  <rect x="70" y="70" width="10" height="10" fill="#3B1A08"/>
+                  <rect x="84" y="70" width="10" height="10" fill="#3B1A08"/>
+                  <rect x="70" y="84" width="10" height="10" fill="#3B1A08"/>
+                  <rect x="84" y="84" width="10" height="10" fill="#3B1A08"/>
+                  <rect x="98" y="70" width="12" height="10" fill="#3B1A08"/>
+                  <rect x="70" y="98" width="40" height="12" fill="#3B1A08"/>
+                </svg>
+                <p style="font-size:0.8rem; color:var(--chocolate-claro); margin-top:8px; font-weight:700;">
+                  ⚠️ Coloca tu imagen QR en<br><code>img/qr-pago.png</code>
+                </p>
+              </div>
+            </div>
+
+            <div class="qr-pasos">
+              <p>1️⃣ Escanea el código QR</p>
+              <p>2️⃣ Realiza el pago por el total: <strong id="qrTotal">Bs. 0.00</strong></p>
+              <p>3️⃣ Envía el comprobante por WhatsApp al <strong>69585342</strong></p>
+            </div>
+
+            <a href="https://wa.me/59169585342" target="_blank" rel="noopener noreferrer" class="btn-whatsapp"
+               style="margin-top:12px; font-size:0.9rem;">
+              📤 Enviar comprobante
+            </a>
+          </div>
+
+          <!-- Botón continuar comprando -->
+          <a href="productos.html" class="btn-continuar" aria-label="Continuar comprando">
+            ← Continuar comprando
+          </a>
+
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ===================== FOOTER ===================== -->
+  <footer class="footer" role="contentinfo">
+    <div class="footer-logo">
+      <img src="img/logo.png" alt="Un Pedacito de Chocolate"
+           style="max-height:70px; margin:0 auto 8px;"
+           onerror="this.style.display='none'; this.nextElementSibling.style.display='block'">
+      <span style="display:none; font-family:'Pacifico',cursive; color:var(--caramelo); font-size:1.5rem;">🍫 Un Pedacito de Chocolate</span>
+      <p style="color:var(--beige); font-size:0.9rem; margin-top:4px;">Brownies que endulzan tus momentos</p>
+    </div>
+
+    <nav class="footer-redes" aria-label="Redes sociales">
+      <a href="https://instagram.com/mart_xtx" class="red-social" aria-label="Instagram" title="Instagram">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/>
+        </svg>
+      </a>
+      <a href="#" class="red-social" aria-label="Facebook" title="Facebook">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/>
+        </svg>
+      </a>
+      <!-- ⚠️ REEMPLAZA XXXXXXXXXX CON TU NÚMERO DE WHATSAPP -->
+      <a href="https://wa.me/59169585342" class="red-social" aria-label="WhatsApp" title="WhatsApp">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/>
+          <path d="M12 0C5.373 0 0 5.373 0 12c0 2.114.549 4.096 1.508 5.819L0 24l6.388-1.469A11.944 11.944 0 0 0 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818a9.81 9.81 0 0 1-5.002-1.368l-.36-.214-3.721.856.875-3.617-.236-.372A9.817 9.817 0 0 1 2.182 12C2.182 6.58 6.58 2.182 12 2.182S21.818 6.58 21.818 12 17.42 21.818 12 21.818z"/>
+        </svg>
+      </a>
+    </nav>
+
+    <p class="footer-copy">© 2024 Un Pedacito de Chocolate. Hecho con ♥</p>
+  </footer>
+
+  <!-- Scripts: carrito.js primero, luego main.js -->
+  <script src="js/carrito.js"></script>
+  <script src="js/main.js"></script>
+  <script>
+    function toggleQR() {
+      const panel = document.getElementById('qrPanel');
+      const visible = panel.style.display !== 'none';
+      panel.style.display = visible ? 'none' : 'block';
+      if (!visible) {
+        // actualiza el total en el panel QR
+        const totalEl = document.getElementById('resumenTotal');
+        const qrTotal = document.getElementById('qrTotal');
+        if (totalEl && qrTotal) qrTotal.textContent = totalEl.textContent;
+        panel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      }
+    }
+  </script>
+
+</body>
+</html>

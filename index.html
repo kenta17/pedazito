@@ -1,0 +1,1119 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Un Pedacito de Chocolate - Brownies artesanales con la mejor receta del mundo. ¡Con café de gatitos!">
+  <title>Un Pedacito de Chocolate 🍫</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+  <style>
+    /* =========================================================
+       ESTILOS EXCLUSIVOS DE LA PORTADA (index.html)
+       ========================================================= */
+
+    /* ── NAVBAR ── */
+    .navbar {
+      background: #3B1A08;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      transition: box-shadow 0.3s;
+    }
+    .navbar.scrolled {
+      box-shadow: 0 4px 20px rgba(0,0,0,0.4);
+      backdrop-filter: blur(8px);
+    }
+    .nav-container {
+      max-width: 1300px;
+      margin: 0 auto;
+      padding: 0 24px;
+      height: 72px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .nav-logo img {
+      height: 58px;
+      width: auto;
+      object-fit: contain;
+      display: block;
+      transition: transform 0.3s;
+    }
+    .nav-logo img:hover { transform: scale(1.06); }
+    .nav-logo-fallback {
+      font-family: 'Pacifico', cursive;
+      color: #C8860A;
+      font-size: 1.1rem;
+      line-height: 1.2;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      list-style: none;
+      margin: 0; padding: 0;
+    }
+    .nav-links li a {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 18px;
+      border-radius: 30px;
+      font-family: 'Nunito', sans-serif;
+      font-weight: 700;
+      font-size: 0.92rem;
+      color: #FFF5E6;
+      text-decoration: none;
+      transition: background 0.25s, color 0.25s;
+    }
+    .nav-links li a:hover,
+    .nav-links li a.active {
+      background: #C8860A;
+      color: #fff;
+    }
+    /* Pestaña "Inicio" con fondo rosa como en la referencia */
+    .nav-links li a.active-home {
+      background: #E8A0B0;
+      color: #3B1A08;
+    }
+    .nav-links li a.active-home:hover { background: #d9879b; }
+
+    .cart-link { position: relative; }
+    .cart-badge {
+      background: #E8A0B0;
+      color: #3B1A08;
+      border-radius: 50%;
+      width: 20px; height: 20px;
+      font-size: 0.7rem;
+      font-weight: 900;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-left: 2px;
+    }
+
+    /* Íconos de buscar/usuario/corazón a la derecha */
+    .nav-extras {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .nav-icon-btn {
+      background: none;
+      border: none;
+      cursor: pointer;
+      color: #FFF5E6;
+      font-size: 1.1rem;
+      padding: 6px;
+      border-radius: 50%;
+      transition: background 0.2s;
+      display: flex;
+      align-items: center;
+    }
+    .nav-icon-btn:hover { background: rgba(255,255,255,0.12); }
+    .nav-heart { color: #E8A0B0; font-size: 1.3rem; }
+
+    /* Hamburger */
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 4px;
+    }
+    .hamburger span {
+      display: block;
+      width: 26px; height: 3px;
+      background: #FFF5E6;
+      border-radius: 3px;
+      transition: all 0.3s;
+    }
+    .hamburger.active span:nth-child(1) { transform: rotate(45deg) translate(5px,6px); }
+    .hamburger.active span:nth-child(2) { opacity: 0; }
+    .hamburger.active span:nth-child(3) { transform: rotate(-45deg) translate(5px,-6px); }
+
+    /* ── HERO SECTION ── */
+    .hero-portada {
+      background: #F5E6D3; /* beige crema como en la referencia */
+      position: relative;
+      overflow: hidden;
+      min-height: 540px;
+      display: flex;
+      align-items: stretch;
+    }
+
+    /* Manchas de chocolate cayendo desde el navbar */
+    .choco-drip {
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 70px;
+      z-index: 3;
+      pointer-events: none;
+    }
+    .choco-drip-right {
+      position: absolute;
+      top: 0; right: 0;
+      width: 120px;
+      height: 80px;
+      z-index: 3;
+      pointer-events: none;
+    }
+
+    /* Columna izquierda */
+    .hero-col-left {
+      flex: 0 0 42%;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      justify-content: center;
+      padding: 50px 24px 50px 48px;
+      position: relative;
+      z-index: 2;
+    }
+
+    /* Logo en el hero — grande y con animación suave */
+    .hero-logo-img {
+      width: 260px;
+      max-width: 90%;
+      animation: heroLogoFloat 4s ease-in-out infinite;
+      filter: drop-shadow(0 8px 20px rgba(59,26,8,0.25));
+      display: block;
+      margin-bottom: 10px;
+    }
+    @keyframes heroLogoFloat {
+      0%,100% { transform: translateY(0px) rotate(-1deg); }
+      50%      { transform: translateY(-10px) rotate(1deg); }
+    }
+
+    .hero-desc {
+      font-family: 'Nunito', sans-serif;
+      font-size: 0.97rem;
+      color: #5C2D0E;
+      line-height: 1.6;
+      margin-bottom: 28px;
+      max-width: 300px;
+    }
+
+    /* Botón "Comprar ahora" estilo oscuro con ícono carrito */
+    .btn-comprar-hero {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: #3B1A08;
+      color: #FFF5E6;
+      font-family: 'Nunito', sans-serif;
+      font-weight: 800;
+      font-size: 1rem;
+      padding: 14px 32px;
+      border-radius: 50px;
+      text-decoration: none;
+      box-shadow: 0 6px 20px rgba(59,26,8,0.35);
+      transition: all 0.3s;
+      position: relative;
+      overflow: hidden;
+    }
+    .btn-comprar-hero::before {
+      content: '';
+      position: absolute;
+      top:-50%; left:-60%;
+      width:40%; height:200%;
+      background: rgba(255,255,255,0.15);
+      transform: skewX(-20deg);
+      transition: left 0.5s;
+    }
+    .btn-comprar-hero:hover::before { left: 130%; }
+    .btn-comprar-hero:hover {
+      background: #C8860A;
+      transform: translateY(-3px);
+      box-shadow: 0 10px 28px rgba(200,134,10,0.45);
+    }
+
+    /* Slogan flotante sobre el héroe */
+    .hero-slogan {
+      position: absolute;
+      top: 85px;
+      left: 38%;
+      font-family: 'Pacifico', cursive;
+      font-size: 1.15rem;
+      color: #3B1A08;
+      text-align: center;
+      line-height: 1.4;
+      z-index: 4;
+      pointer-events: none;
+      animation: sloganPop 0.8s ease 0.3s both;
+    }
+    .hero-slogan::before {
+      content: '✦';
+      display: block;
+      font-size: 0.8rem;
+      margin-bottom: 4px;
+      color: #C8860A;
+    }
+    @keyframes sloganPop {
+      from { opacity:0; transform: scale(0.8); }
+      to   { opacity:1; transform: scale(1); }
+    }
+
+    /* Tag esquina derecha */
+    .hero-tag-right {
+      position: absolute;
+      top: 55px;
+      right: 32px;
+      font-family: 'Pacifico', cursive;
+      font-size: 1.05rem;
+      color: #3B1A08;
+      text-align: center;
+      line-height: 1.5;
+      z-index: 4;
+      pointer-events: none;
+      animation: sloganPop 0.8s ease 0.6s both;
+    }
+    .heart-deco { color: #C8860A; }
+
+    /* Columna derecha: foto brownie */
+    .hero-col-right {
+      flex: 1;
+      position: relative;
+      overflow: hidden;
+      min-height: 500px;
+    }
+    .hero-brownie-foto {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      display: block;
+    }
+    /* Degradado izquierdo para fundir con beige */
+    .hero-col-right::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to right, #F5E6D3 0%, transparent 25%);
+      z-index: 1;
+    }
+    /* Puntos decorativos derecha */
+    .hero-dots {
+      position: absolute;
+      right: 18px;
+      top: 50%;
+      transform: translateY(-50%);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      z-index: 5;
+    }
+    .hero-dots span {
+      width: 10px; height: 10px;
+      border-radius: 50%;
+      background: #C8860A;
+      display: block;
+      opacity: 0.7;
+    }
+    .hero-dots span:nth-child(2) { opacity: 0.4; }
+    .hero-dots span:nth-child(3) { opacity: 0.2; }
+
+    /* Corazones decorativos flotantes en el hero */
+    .deco-hearts {
+      position: absolute;
+      pointer-events: none;
+      z-index: 2;
+    }
+    .deco-hearts span {
+      position: absolute;
+      font-size: 1.2rem;
+      color: #C8860A;
+      animation: heartPulse 2.5s ease-in-out infinite;
+    }
+    @keyframes heartPulse {
+      0%,100% { transform: scale(1); opacity:0.8; }
+      50%      { transform: scale(1.3); opacity:1; }
+    }
+
+    /* ── SECCIÓN BENEFICIOS ── */
+    .beneficios-bar {
+      background: #FFF5E6;
+      padding: 36px 24px;
+      border-top: 3px solid #F5E6D3;
+      border-bottom: 3px solid #F5E6D3;
+    }
+    .beneficios-bar .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0;
+    }
+    .bene-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      padding: 0 24px;
+      border-right: 1px solid #F0D8C0;
+    }
+    .bene-item:last-child { border-right: none; }
+    .bene-icon {
+      width: 46px; height: 46px;
+      flex-shrink: 0;
+      background: #F5E6D3;
+      border-radius: 12px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.4rem;
+    }
+    .bene-texto h4 {
+      font-family: 'Nunito', sans-serif;
+      font-weight: 800;
+      font-size: 0.95rem;
+      color: #3B1A08;
+      margin-bottom: 4px;
+    }
+    .bene-texto p {
+      font-family: 'Nunito', sans-serif;
+      font-size: 0.82rem;
+      color: #8B5A3A;
+      line-height: 1.4;
+    }
+
+    /* ── SECCIÓN PRODUCTOS ── */
+    .productos-section {
+      background: #FFF5E6;
+      padding: 60px 24px 70px;
+    }
+
+    /* Banner título "Nuestros Productos" con fondo rosa */
+    .productos-titulo-wrap {
+      text-align: center;
+      margin-bottom: 40px;
+    }
+    .productos-titulo-banner {
+      display: inline-block;
+      background: #E8A0B0;
+      color: #3B1A08;
+      font-family: 'Pacifico', cursive;
+      font-size: 2rem;
+      padding: 12px 50px 14px;
+      border-radius: 50px;
+      box-shadow: 0 4px 16px rgba(232,160,176,0.4);
+      position: relative;
+    }
+    .productos-titulo-banner::before,
+    .productos-titulo-banner::after {
+      content: '♥';
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      color: #C8860A;
+      font-size: 1.2rem;
+    }
+    .productos-titulo-banner::before { left: 18px; }
+    .productos-titulo-banner::after  { right: 18px; }
+
+    /* Tag "¡Elige tu favorito!" */
+    .tag-favorito {
+      display: inline-block;
+      background: #F9C8D0;
+      color: #3B1A08;
+      font-family: 'Pacifico', cursive;
+      font-size: 0.9rem;
+      padding: 8px 18px;
+      border-radius: 50px;
+      margin-top: 12px;
+      box-shadow: 0 2px 10px rgba(249,200,208,0.5);
+    }
+
+    /* Grid de productos */
+    .prod-grid {
+      max-width: 1160px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 28px;
+    }
+    .prod-card {
+      background: #fff;
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 8px 30px rgba(59,26,8,0.12);
+      transition: transform 0.35s cubic-bezier(.25,.46,.45,.94),
+                  box-shadow 0.35s;
+      cursor: pointer;
+    }
+    .prod-card:hover {
+      box-shadow: 0 18px 50px rgba(59,26,8,0.22);
+    }
+    .prod-card-img {
+      width: 100%;
+      height: 210px;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.5s ease;
+    }
+    .prod-card:hover .prod-card-img { transform: scale(1.06); }
+
+    .prod-card-body {
+      padding: 16px 20px 20px;
+    }
+    .prod-card-nombre {
+      font-family: 'Nunito', sans-serif;
+      font-weight: 800;
+      font-size: 1.05rem;
+      color: #3B1A08;
+      margin-bottom: 6px;
+    }
+    .prod-card-desc {
+      font-family: 'Nunito', sans-serif;
+      font-size: 0.84rem;
+      color: #8B5A3A;
+      line-height: 1.4;
+      margin-bottom: 14px;
+    }
+    .prod-card-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .prod-card-precio {
+      font-family: 'Nunito', sans-serif;
+      font-weight: 900;
+      font-size: 1.25rem;
+      color: #C8860A;
+    }
+    .btn-add-card {
+      background: #3B1A08;
+      color: #FFF5E6;
+      border: none;
+      border-radius: 50px;
+      padding: 9px 20px;
+      font-family: 'Nunito', sans-serif;
+      font-weight: 800;
+      font-size: 0.88rem;
+      cursor: pointer;
+      transition: background 0.25s, transform 0.25s;
+      white-space: nowrap;
+    }
+    .btn-add-card:hover {
+      background: #C8860A;
+      transform: translateY(-2px);
+    }
+    .btn-ver-todos {
+      display: inline-block;
+      margin-top: 40px;
+      padding: 14px 44px;
+      background: #3B1A08;
+      color: #FFF5E6;
+      font-family: 'Nunito', sans-serif;
+      font-weight: 800;
+      font-size: 1rem;
+      border-radius: 50px;
+      text-decoration: none;
+      transition: background 0.25s, transform 0.25s, box-shadow 0.25s;
+      box-shadow: 0 6px 20px rgba(59,26,8,0.3);
+    }
+    .btn-ver-todos:hover {
+      background: #C8860A;
+      transform: translateY(-3px);
+      box-shadow: 0 10px 28px rgba(200,134,10,0.4);
+    }
+
+    /* ── SECCIÓN EXPERIENCIA GATITOS ── */
+    .exp-section {
+      background: #F5E6D3;
+      padding: 70px 24px;
+    }
+    .exp-inner {
+      max-width: 1000px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      gap: 60px;
+    }
+    .exp-texto { flex: 1; }
+    .exp-texto h2 {
+      font-family: 'Pacifico', cursive;
+      font-size: 2rem;
+      color: #3B1A08;
+      margin-bottom: 16px;
+      line-height: 1.3;
+    }
+    .exp-texto p {
+      font-family: 'Nunito', sans-serif;
+      font-size: 1rem;
+      color: #6B3A1F;
+      line-height: 1.8;
+      margin-bottom: 24px;
+    }
+    .exp-img-wrap {
+      flex: 0 0 320px;
+      border-radius: 24px;
+      overflow: hidden;
+      box-shadow: 0 12px 40px rgba(59,26,8,0.2);
+    }
+    .exp-img-wrap img {
+      width: 100%;
+      height: 280px;
+      object-fit: cover;
+      display: block;
+    }
+
+    /* ── FOOTER ── */
+    .footer {
+      background: #3B1A08;
+      color: #FFF5E6;
+      padding: 50px 24px 24px;
+      text-align: center;
+    }
+    .footer-logo-img {
+      height: 70px;
+      margin: 0 auto 12px;
+      display: block;
+    }
+    .footer-tagline {
+      font-family: 'Nunito', sans-serif;
+      font-size: 0.9rem;
+      color: #F5E6D3;
+      margin-bottom: 24px;
+    }
+    .footer-redes {
+      display: flex;
+      justify-content: center;
+      gap: 14px;
+      margin-bottom: 24px;
+    }
+    .red-social {
+      width: 44px; height: 44px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.1);
+      display: flex; align-items: center; justify-content: center;
+      color: #FFF5E6;
+      text-decoration: none;
+      transition: background 0.25s, transform 0.25s;
+    }
+    .red-social:hover {
+      background: #C8860A;
+      transform: translateY(-4px);
+    }
+    .footer-copy {
+      font-family: 'Nunito', sans-serif;
+      font-size: 0.82rem;
+      color: rgba(255,245,230,0.5);
+      margin-top: 8px;
+    }
+
+    /* ── TOAST ── */
+    .toast-container {
+      position: fixed;
+      bottom: 28px; right: 28px;
+      z-index: 9999;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .toast {
+      background: #6B3A1F;
+      color: #FFF5E6;
+      padding: 14px 22px;
+      border-radius: 14px;
+      font-family: 'Nunito', sans-serif;
+      font-weight: 700;
+      font-size: 0.95rem;
+      border-left: 4px solid #C8860A;
+      box-shadow: 0 6px 24px rgba(59,26,8,0.35);
+      animation: fadeInUp 0.4s ease both;
+      max-width: 280px;
+    }
+    @keyframes fadeInUp {
+      from { opacity:0; transform:translateY(20px); }
+      to   { opacity:1; transform:translateY(0); }
+    }
+    .toast.saliendo { animation: fadeOutRight 0.4s ease forwards; }
+    @keyframes fadeOutRight {
+      to { opacity:0; transform:translateX(40px); }
+    }
+
+    /* ── SCROLL ANIMATIONS ── */
+    .animate-on-scroll {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+    .animate-on-scroll.animated {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 900px) {
+      .hero-portada { flex-direction: column; min-height: auto; }
+      .hero-col-left {
+        flex: none; width: 100%;
+        padding: 40px 24px 30px;
+        align-items: center; text-align: center;
+      }
+      .hero-desc { max-width: 100%; }
+      .hero-col-right { min-height: 280px; }
+      .hero-slogan, .hero-tag-right { display: none; }
+      .beneficios-bar .container { grid-template-columns: repeat(2,1fr); gap: 20px; }
+      .bene-item { border-right: none; border-bottom: 1px solid #F0D8C0; padding: 0 0 20px; }
+      .prod-grid { grid-template-columns: repeat(2,1fr); }
+      .exp-inner { flex-direction: column; gap: 32px; }
+      .exp-img-wrap { flex: none; width: 100%; }
+    }
+    @media (max-width: 600px) {
+      .prod-grid { grid-template-columns: 1fr; }
+      .beneficios-bar .container { grid-template-columns: 1fr; }
+      .hamburger { display: flex; }
+      .nav-links {
+        position: fixed;
+        top: 72px; left: 0; right: 0;
+        background: #3B1A08;
+        flex-direction: column;
+        padding: 16px 20px;
+        gap: 4px;
+        transform: translateY(-110%);
+        opacity: 0;
+        transition: transform 0.4s ease, opacity 0.4s ease;
+        z-index: 999;
+        border-bottom: 3px solid #C8860A;
+      }
+      .nav-links.open { transform: translateY(0); opacity: 1; }
+      .nav-extras { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ══════════════════════════════════════════════════
+     NAVBAR
+══════════════════════════════════════════════════ -->
+<nav class="navbar" id="navbar">
+  <div class="nav-container">
+
+    <!-- Logo -->
+    <a href="index.html" class="nav-logo" aria-label="Inicio">
+      <img src="img/logo.png" alt="Un Pedacito de Chocolate"
+           onerror="this.style.display='none'; this.nextElementSibling.style.display='block'">
+      <span class="nav-logo-fallback" style="display:none;">🍫 Un Pedacito<br>de Chocolate</span>
+    </a>
+
+    <!-- Hamburger (mobile) -->
+    <button class="hamburger" id="hamburger" aria-label="Abrir menú">
+      <span></span><span></span><span></span>
+    </button>
+
+    <!-- Links -->
+    <ul class="nav-links" id="navLinks">
+      <li><a href="index.html"     data-page="index"     class="active-home">🏠 Inicio</a></li>
+      <li><a href="productos.html" data-page="productos">🧁 Productos</a></li>
+      <li><a href="nosotros.html"  data-page="nosotros" >👥 Nosotros</a></li>
+      <li><a href="contacto.html"  data-page="contacto" >✉️ Contacto</a></li>
+      <li>
+        <a href="carrito.html" class="cart-link" data-page="carrito">
+          🛒 <span class="cart-badge" id="cartBadge">0</span>
+        </a>
+      </li>
+    </ul>
+
+    <!-- Íconos derecha -->
+    <div class="nav-extras">
+      <button class="nav-icon-btn" aria-label="Buscar">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+          <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+        </svg>
+      </button>
+      <a href="carrito.html" class="nav-icon-btn" aria-label="Carrito" style="text-decoration:none;">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/>
+          <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/>
+        </svg>
+      </a>
+      <button class="nav-icon-btn" aria-label="Mi cuenta">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+          <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>
+        </svg>
+      </button>
+      <span class="nav-icon-btn nav-heart" aria-hidden="true">♡</span>
+    </div>
+
+  </div>
+</nav>
+
+
+<!-- ══════════════════════════════════════════════════
+     HERO — 2 COLUMNAS
+══════════════════════════════════════════════════ -->
+<section class="hero-portada" aria-label="Bienvenida">
+
+  <!-- Manchas de chocolate cayendo (arriba izquierda y derecha) -->
+  <div class="choco-drip" aria-hidden="true">
+    <svg viewBox="0 0 1440 70" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg" width="100%" height="100%">
+      <!-- Mancha izquierda -->
+      <path d="M0,0 L320,0 L320,10
+        Q290,10 282,30 Q274,50 265,30 Q256,12 248,10
+        Q220,10 212,35 Q204,55 194,35 Q184,15 174,10
+        Q140,10 130,32 Q120,52 110,32 Q100,12 86,10
+        Q60,10 50,38 Q40,58 28,38 Q16,18 0,15
+        Z" fill="#3B1A08"/>
+      <!-- Mancha derecha -->
+      <path d="M1440,0 L1100,0 L1100,12
+        Q1120,12 1130,36 Q1140,56 1152,36 Q1164,16 1176,12
+        Q1200,12 1210,38 Q1220,58 1232,38 Q1244,18 1260,12
+        Q1290,12 1302,35 Q1314,55 1326,35 Q1338,15 1360,10
+        Q1400,10 1420,30 Q1432,44 1440,38
+        Z" fill="#3B1A08"/>
+    </svg>
+  </div>
+
+  <!-- Slogan flotante central -->
+  <div class="hero-slogan" aria-hidden="true">
+    Brownies que<br>endulzan tus<br>momentos ♥
+  </div>
+
+  <!-- Tag derecho -->
+  <div class="hero-tag-right" aria-hidden="true">
+    Un pequeño<br>bocado, una<br>gran felicidad <span class="heart-deco">♥</span>
+  </div>
+
+  <!-- Corazones decorativos flotantes -->
+  <div class="deco-hearts" style="top:120px; left:30px;" aria-hidden="true">
+    <span style="top:0;left:0; animation-delay:0s;">♥</span>
+    <span style="top:30px;left:22px; font-size:0.8rem; animation-delay:0.7s;">♥</span>
+    <span style="top:10px;left:-18px; font-size:0.9rem; animation-delay:1.3s;">♥</span>
+  </div>
+
+  <!-- ── COLUMNA IZQUIERDA ── -->
+  <div class="hero-col-left">
+
+    <!-- Tu logo original del gatito — grande en el hero -->
+    <img src="img/logo.png"
+         alt="Un Pedacito de Chocolate — gatito kawaii con brownie"
+         class="hero-logo-img"
+         onerror="this.style.display='none'; this.nextElementSibling.style.display='block'">
+
+    <!-- Fallback SVG si no está logo.png -->
+    <svg style="display:none; width:260px; margin-bottom:10px;" viewBox="0 0 280 80" xmlns="http://www.w3.org/2000/svg">
+      <text x="140" y="35" font-family="Pacifico,cursive" font-size="22" fill="#3B1A08" text-anchor="middle">Un pedacito</text>
+      <text x="140" y="65" font-family="Pacifico,cursive" font-size="22" fill="#3B1A08" text-anchor="middle">de chocolate</text>
+    </svg>
+
+    <p class="hero-desc">
+      Disfruta de nuestros deliciosos brownies,<br>
+      elaborados con ingredientes de alta calidad<br>
+      y mucho amor.
+    </p>
+
+    <a href="productos.html" class="btn-comprar-hero" aria-label="Ver catálogo de brownies">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/>
+        <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/>
+      </svg>
+      Comprar ahora →
+    </a>
+
+  </div>
+
+  <!-- ── COLUMNA DERECHA: foto real de brownie ── -->
+  <div class="hero-col-right">
+    <img
+      src="https://images.unsplash.com/photo-1564355808539-22fda35bed7e?w=900&q=85"
+      alt="Stack de brownies de chocolate con salsa derretida"
+      class="hero-brownie-foto"
+      loading="eager"
+    >
+    <!-- Puntos decorativos -->
+    <div class="hero-dots" aria-hidden="true">
+      <span></span><span></span><span></span>
+    </div>
+  </div>
+
+</section>
+
+
+<!-- ══════════════════════════════════════════════════
+     BENEFICIOS (barra de 4 iconos)
+══════════════════════════════════════════════════ -->
+<div class="beneficios-bar" aria-label="Nuestros beneficios">
+  <div class="container">
+
+    <div class="bene-item animate-on-scroll">
+      <div class="bene-icon">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#3B1A08" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10 10-4.5 10-10S17.5 2 12 2z"/><polyline points="12 6 12 12 16 14"/>
+        </svg>
+      </div>
+      <div class="bene-texto">
+        <h4>Ingredientes de calidad</h4>
+        <p>Usamos los mejores ingredientes para un sabor inigualable.</p>
+      </div>
+    </div>
+
+    <div class="bene-item animate-on-scroll" style="transition-delay:0.1s">
+      <div class="bene-icon">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="#E07B8A">
+          <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+        </svg>
+      </div>
+      <div class="bene-texto">
+        <h4>Hechos con amor</h4>
+        <p>Cada brownie es elaborado con dedicación y pasión.</p>
+      </div>
+    </div>
+
+    <div class="bene-item animate-on-scroll" style="transition-delay:0.2s">
+      <div class="bene-icon">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#3B1A08" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="1" y="3" width="15" height="13" rx="2"/><path d="M16 8h4l3 3v5h-7z"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/>
+        </svg>
+      </div>
+      <div class="bene-texto">
+        <h4>Envíos y entregas</h4>
+        <p>Llevamos la dulzura hasta tu puerta.</p>
+      </div>
+    </div>
+
+    <div class="bene-item animate-on-scroll" style="transition-delay:0.3s">
+      <div class="bene-icon">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#3B1A08" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+        </svg>
+      </div>
+      <div class="bene-texto">
+        <h4>Compra segura</h4>
+        <p>Tus datos y pagos están protegidos.</p>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+
+<!-- ══════════════════════════════════════════════════
+     NUESTROS PRODUCTOS (preview 3 tarjetas)
+══════════════════════════════════════════════════ -->
+<section class="productos-section" aria-label="Nuestros productos">
+
+  <div class="productos-titulo-wrap animate-on-scroll">
+    <div class="productos-titulo-banner">Nuestros Productos</div>
+    <br>
+    <span class="tag-favorito">♥ ¡Elige tu favorito! ♥</span>
+  </div>
+
+  <div class="prod-grid">
+
+    <!-- Brownie Clásico -->
+    <div class="prod-card animate-on-scroll" style="transition-delay:0.05s">
+      <img class="prod-card-img"
+           src="img/productos/brownie-clasico.jpg"
+           alt="Brownie clásico de chocolate"
+           loading="lazy"
+           onerror="this.src='https://images.unsplash.com/photo-1564355808539-22fda35bed7e?w=600&q=80'">
+      <div class="prod-card-body">
+        <div class="prod-card-nombre">Brownie Clásico</div>
+        <div class="prod-card-desc">El sabor de siempre, ¡irresistible! La receta original del chef.</div>
+        <div class="prod-card-footer">
+          <span class="prod-card-precio">Desde Bs. 20</span>
+          <button class="btn-add-card"
+            onclick='agregarAlCarrito({id:1,nombre:"Brownie Clásico",precio:20})'>
+            + Agregar
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Brownie Oreo -->
+    <div class="prod-card animate-on-scroll" style="transition-delay:0.15s">
+      <img class="prod-card-img"
+           src="img/productos/brownie-oreo.jpg"
+           alt="Brownie con galletas Oreo"
+           loading="lazy"
+           onerror="this.src='https://images.unsplash.com/photo-1551024506-0bccd828d307?w=600&q=80'">
+      <div class="prod-card-body">
+        <div class="prod-card-nombre">Brownie Oreo</div>
+        <div class="prod-card-desc">Para los amantes de las galletas. Trozos de Oreo en cada capa.</div>
+        <div class="prod-card-footer">
+          <span class="prod-card-precio">Desde Bs. 24</span>
+          <button class="btn-add-card"
+            onclick='agregarAlCarrito({id:4,nombre:"Brownie Oreo",precio:24})'>
+            + Agregar
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Brownie Nuez -->
+    <div class="prod-card animate-on-scroll" style="transition-delay:0.25s">
+      <img class="prod-card-img"
+           src="img/productos/brownie-nuez.jpg"
+           alt="Brownie con nueces"
+           loading="lazy"
+           onerror="this.src='https://images.unsplash.com/photo-1558961363-fa8fdf82db35?w=600&q=80'">
+      <div class="prod-card-body">
+        <div class="prod-card-nombre">Brownie Nuez</div>
+        <div class="prod-card-desc">El toque perfecto de sabor y textura. Nueces enteras en cada mordida.</div>
+        <div class="prod-card-footer">
+          <span class="prod-card-precio">Desde Bs. 22</span>
+          <button class="btn-add-card"
+            onclick='agregarAlCarrito({id:3,nombre:"Brownie Nuez",precio:22})'>
+            + Agregar
+          </button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <div style="text-align:center;">
+    <a href="productos.html" class="btn-ver-todos animate-on-scroll">
+      Ver todos los brownies →
+    </a>
+  </div>
+
+</section>
+
+
+<!-- ══════════════════════════════════════════════════
+     EXPERIENCIA GATITOS
+══════════════════════════════════════════════════ -->
+<section class="exp-section" aria-label="Experiencia en el local">
+  <div class="exp-inner">
+
+    <div class="exp-texto animate-on-scroll">
+      <h2>Una experiencia única 🐱</h2>
+      <p>
+        Visítanos y vive algo que no olvidarás: disfruta tus brownies rodeado de adorables
+        gatitos. Puedes acariciarlos, darles de comer y relajarte en un ambiente acogedor,
+        cálido y lleno de amor. Porque un buen brownie sabe mucho mejor con un gatito
+        ronroneando a tu lado. ♥
+      </p>
+      <a href="nosotros.html" class="btn-comprar-hero" style="display:inline-flex;">
+        Conocer nuestra historia →
+      </a>
+    </div>
+
+    <div class="exp-img-wrap animate-on-scroll" style="transition-delay:0.2s">
+      <img src="https://images.unsplash.com/photo-1495360010541-f48722b34f7d?w=600&q=80"
+           alt="Gatito adorable en un ambiente acogedor"
+           loading="lazy">
+    </div>
+
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════════════════════════
+     FOOTER
+══════════════════════════════════════════════════ -->
+<footer class="footer" role="contentinfo">
+
+  <img src="img/logo.png"
+       alt="Un Pedacito de Chocolate"
+       class="footer-logo-img"
+       onerror="this.style.display='none'">
+
+  <p class="footer-tagline">Brownies que endulzan tus momentos ♥</p>
+
+  <nav class="footer-redes" aria-label="Redes sociales">
+    <!-- Instagram -->
+    <a href="#" class="red-social" aria-label="Instagram">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="2" y="2" width="20" height="20" rx="5"/>
+        <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/>
+        <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/>
+      </svg>
+    </a>
+    <!-- Facebook -->
+    <a href="#" class="red-social" aria-label="Facebook">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+        <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/>
+      </svg>
+    </a>
+    <!-- WhatsApp -->
+    <a href="https://wa.me/59169585342" class="red-social" aria-label="WhatsApp">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+        <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347zM12 0C5.373 0 0 5.373 0 12c0 2.114.549 4.096 1.508 5.819L0 24l6.388-1.469A11.944 11.944 0 0 0 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818a9.81 9.81 0 0 1-5.002-1.368l-.36-.214-3.721.856.875-3.617-.236-.372A9.817 9.817 0 0 1 2.182 12C2.182 6.58 6.58 2.182 12 2.182S21.818 6.58 21.818 12 17.42 21.818 12 21.818z"/>
+      </svg>
+    </a>
+  </nav>
+
+  <p class="footer-copy">© 2025 Un Pedacito de Chocolate. Hecho con ♥</p>
+</footer>
+
+
+<!-- Scripts -->
+<script src="js/carrito.js"></script>
+<script>
+  /* Navbar scroll + hamburger */
+  const navbar   = document.getElementById('navbar');
+  const hamburger= document.getElementById('hamburger');
+  const navLinks = document.getElementById('navLinks');
+
+  window.addEventListener('scroll', () => {
+    navbar.classList.toggle('scrolled', window.scrollY > 50);
+  }, { passive: true });
+
+  hamburger.addEventListener('click', () => {
+    navLinks.classList.toggle('open');
+    hamburger.classList.toggle('active');
+    hamburger.setAttribute('aria-expanded', navLinks.classList.contains('open'));
+  });
+
+  /* Badge del carrito */
+  function updateBadge() {
+    const badge = document.getElementById('cartBadge');
+    if (!badge) return;
+    try {
+      const cart  = JSON.parse(localStorage.getItem('brownieCart')) || [];
+      const total = cart.reduce((s, i) => s + (i.cantidad || 0), 0);
+      badge.textContent = total;
+      badge.style.display = total > 0 ? 'inline-flex' : 'none';
+    } catch(e) { badge.textContent = '0'; badge.style.display = 'none'; }
+  }
+  updateBadge();
+
+  /* Toast notification */
+  window.showToast = function(msg) {
+    let c = document.querySelector('.toast-container');
+    if (!c) { c = document.createElement('div'); c.className = 'toast-container'; document.body.appendChild(c); }
+    const t = document.createElement('div');
+    t.className = 'toast';
+    t.textContent = msg;
+    c.appendChild(t);
+    setTimeout(() => {
+      t.classList.add('saliendo');
+      setTimeout(() => t.remove(), 400);
+    }, 3000);
+  };
+
+  /* Scroll animations (IntersectionObserver) */
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add('animated'); observer.unobserve(e.target); }
+    });
+  }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+  document.querySelectorAll('.animate-on-scroll').forEach(el => observer.observe(el));
+
+  /* Efecto 3D tilt en cards de producto */
+  document.querySelectorAll('.prod-card').forEach(card => {
+    card.addEventListener('mousemove', e => {
+      const r  = card.getBoundingClientRect();
+      const rx = ((e.clientY - r.top)  - r.height / 2) / 14;
+      const ry = (r.width  / 2 - (e.clientX - r.left)) / 14;
+      card.style.transform = `perspective(900px) rotateX(${rx}deg) rotateY(${ry}deg) translateZ(12px)`;
+    });
+    card.addEventListener('mouseleave', () => {
+      card.style.transition = 'transform 0.5s ease';
+      card.style.transform  = 'perspective(900px) rotateX(0) rotateY(0) translateZ(0)';
+    });
+    card.addEventListener('mouseenter', () => { card.style.transition = 'transform 0.1s ease'; });
+  });
+</script>
+
+</body>
+</html>

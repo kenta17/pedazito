@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Catálogo de brownies artesanales - Un Pedacito de Chocolate. Clásicos, especiales y premium.">
+  <title>Productos — Un Pedacito de Chocolate 🍫</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+  <!-- ===================== NAVBAR ===================== -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-container">
+      <a href="index.html" class="nav-logo">
+        <img src="img/logo.png" alt="Un Pedacito de Chocolate" class="logo-img"
+             onerror="this.style.display='none'; this.nextElementSibling.style.display='inline'">
+        <span class="logo-text-fallback" style="display:none; font-family:'Pacifico',cursive; color:var(--caramelo); font-size:1.2rem;">🍫 Un Pedacito</span>
+      </a>
+      <button class="hamburger" id="hamburger" aria-label="Abrir menú">
+        <span></span><span></span><span></span>
+      </button>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="index.html" data-page="index">🏠 Inicio</a></li>
+        <li><a href="productos.html" data-page="productos">🍫 Productos</a></li>
+        <li><a href="nosotros.html" data-page="nosotros">💛 Nosotros</a></li>
+        <li><a href="contacto.html" data-page="contacto">📬 Contacto</a></li>
+        <li>
+          <a href="carrito.html" class="cart-link" data-page="carrito">
+            🛒 Carrito <span class="cart-badge" id="cartBadge">0</span>
+          </a>
+        </li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- ===================== PAGE HERO ===================== -->
+  <section class="page-hero" aria-label="Encabezado de productos">
+    <h1>Nuestros Brownies 🍫</h1>
+    <p>La mejor receta del mundo, en tus manos</p>
+  </section>
+
+  <!-- ===================== CATÁLOGO ===================== -->
+  <section class="section section-crema" aria-label="Catálogo de productos">
+    <div class="container">
+
+      <!-- Filtros de categoría -->
+      <div class="filtros" role="group" aria-label="Filtrar productos por categoría">
+        <button class="filtro-btn active" data-filtro="todos" aria-pressed="true">Todos</button>
+        <button class="filtro-btn" data-filtro="clasico" aria-pressed="false">Clásicos</button>
+        <button class="filtro-btn" data-filtro="especial" aria-pressed="false">Especiales</button>
+        <button class="filtro-btn" data-filtro="premium" aria-pressed="false">Premium ✨</button>
+      </div>
+
+      <!-- Grid de productos (generado por productos.js) -->
+      <div class="productos-grid" id="productosGrid" aria-live="polite" aria-label="Lista de productos">
+        <!-- Las cards se renderizan con JavaScript -->
+        <p style="grid-column:1/-1; text-align:center; color:var(--chocolate-claro);">Cargando productos...</p>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ===================== FOOTER ===================== -->
+  <footer class="footer" role="contentinfo">
+    <div class="footer-logo">
+      <img src="img/logo.png" alt="Un Pedacito de Chocolate"
+           style="max-height:70px; margin:0 auto 8px;"
+           onerror="this.style.display='none'; this.nextElementSibling.style.display='block'">
+      <span style="display:none; font-family:'Pacifico',cursive; color:var(--caramelo); font-size:1.5rem;">🍫 Un Pedacito de Chocolate</span>
+      <p style="color:var(--beige); font-size:0.9rem; margin-top:4px;">Brownies que endulzan tus momentos</p>
+    </div>
+
+    <nav class="footer-redes" aria-label="Redes sociales">
+      <a href="https://instagram.com/mart_xtx" class="red-social" aria-label="Instagram" title="Instagram">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/>
+        </svg>
+      </a>
+      <a href="#" class="red-social" aria-label="Facebook" title="Facebook">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/>
+        </svg>
+      </a>
+      <a href="https://wa.me/59169585342" class="red-social" aria-label="WhatsApp" title="WhatsApp">
+        <!-- ⚠️ REEMPLAZA XXXXXXXXXX CON TU NÚMERO DE WHATSAPP -->
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/>
+          <path d="M12 0C5.373 0 0 5.373 0 12c0 2.114.549 4.096 1.508 5.819L0 24l6.388-1.469A11.944 11.944 0 0 0 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818a9.81 9.81 0 0 1-5.002-1.368l-.36-.214-3.721.856.875-3.617-.236-.372A9.817 9.817 0 0 1 2.182 12C2.182 6.58 6.58 2.182 12 2.182S21.818 6.58 21.818 12 17.42 21.818 12 21.818z"/>
+        </svg>
+      </a>
+    </nav>
+
+    <p class="footer-copy">© 2024 Un Pedacito de Chocolate. Hecho con ♥</p>
+  </footer>
+
+  <!-- Scripts: carrito.js primero, luego main.js, luego productos.js -->
+  <script src="js/carrito.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/productos.js"></script>
+
+</body>
+</html>
